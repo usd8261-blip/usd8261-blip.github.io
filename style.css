@@ -1,0 +1,321 @@
+@font-face {
+  font-family: Nunito; font-weight: 200 1000; font-display: swap;
+  src: url("assets/latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: Nunito; font-weight: 200 1000; font-display: swap;
+  src: url("assets/cyrillic.woff2") format("woff2"); unicode-range: U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+:root {
+  color-scheme: dark;
+  --bg:#0a1110; --surface:#121e1b; --border:#263431;
+  --ink:#f3f8f6; --muted:#a2b3ad; --subtle:#93a49f;
+  --accent:#66eeb0; --mint:#68efb2; --tint:#18372c;
+  --pill:#14201d; --hover:#21302d; --logo-bg:16%; --glow:7%;
+}
+:root[data-theme=light] {
+  color-scheme: light;
+  --bg:#f4f9f6; --surface:white; --border:#d9e5e0; --ink:#112f26;
+  --muted:#4b665e; --subtle:#56736a; --accent:#006e49;
+  --tint:#ceefdf; --pill:#e7f1eb; --hover:#ddeee5; --logo-bg:20%; --glow:5%;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth; scroll-padding-top:22px}
+body {margin:0; background:var(--bg); color:var(--ink); font:600 16px/1.45 Nunito,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased}
+button,a,input {font:inherit; color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent}
+button,a {cursor:pointer; touch-action:manipulation; transition:background .18s,color .18s,border-color .18s,transform .18s}
+button {border:0; background:none; padding:0}
+button:disabled {opacity:.55; cursor:default}
+button:not(:disabled):active,.btn:active {transform:scale(.97)}
+:focus-visible {outline:3px solid var(--accent); outline-offset:3px}
+::selection {background:#6cf8b9; color:#051f14}
+[hidden] {display:none!important}
+img,svg {display:block}
+h1,h2,h3,p {margin:0}
+.defs {position:absolute; width:0;height:0}
+.icon {width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linejoin:round; stroke-linecap:round}
+.wrap {width:min(1160px,91%); margin-inline:auto}
+.row,.bar,.brand,nav,.tools,.btn,.square,.actions,.handle,h2,.filters,.meta,.outside,footer div,#views,.share-row {display:flex; align-items:center}
+.row,.bar {justify-content:space-between}
+.btn,.square {justify-content:center; gap:9px; font-size:15px; font-weight:800; border:1px solid var(--border); border-radius:13px; padding:0 18px; height:44px; background:var(--surface); white-space:nowrap}
+.square {width:44px; padding:0; flex-shrink:0}
+.btn:hover,.square:hover {background:var(--hover); border-color:var(--subtle)}
+.primary {background:var(--mint); color:#062819; border-color:transparent}
+.primary:hover {background:#8fffc9; border-color:transparent}
+.glass {color:white; background:#0b211f99; border-color:#ffffff47; backdrop-filter:blur(12px)}
+.glass:hover {background:#29443fba; border-color:#ffffff80}
+header {position:relative; z-index:2; border-bottom:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+.bar {height:82px; gap:24px}
+.brand {gap:10px; font-size:27px; font-weight:930; letter-spacing:-1px}
+.paw {color:var(--accent); width:35px; height:35px}
+nav {height:100%; gap:clamp(18px,2.7vw,38px); color:var(--muted); font-weight:800; font-size:15px}
+nav>* {display:flex; position:relative; align-items:center; height:100%}
+nav .home,nav>*:hover,.outside:hover,.handle:hover,.meta button:hover {color:var(--accent)}
+nav .home::after {position:absolute; content:""; height:3px; border-radius:4px; background:var(--accent); left:0;right:0;bottom:-1px}
+.tools,.actions {gap:12px}
+.tools .btn .icon {width:18px}
+#menu,.moon,[data-theme=light] .sun {display:none}
+[data-theme=light] .moon {display:block}
+
+/* Обложка */
+.hero {
+  position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden;
+  margin-top:28px; border-radius:28px; width:100%; min-width:0; aspect-ratio:3; min-height:344px;
+  color:#fff; background:#031b18; --accent:var(--mint)
+}
+.scene,.hero::after,.lights,.hero::before {position:absolute; inset:0; pointer-events:none}
+.scene {height:100%; width:100%; object-fit:cover; object-position:67% top; z-index:-4}
+.hero::before {content:""; z-index:-3; background:linear-gradient(90deg,rgba(0,21,19,.68),rgba(2,23,21,.58) 25%,rgba(2,24,20,.16) 47%,transparent 65%)}
+.hero::after {content:""; border-radius:inherit; border:1px solid #d5fff51e}
+.lights {z-index:-1}
+.lights i {position:absolute; height:4px; width:4px; background:#fff6a1; box-shadow:0 0 6px 2px #ffc342ae,0 0 18px 4px #ffae0073; border-radius:50%; animation:fly 6s ease infinite alternate}
+@keyframes fly {0%{opacity:0; transform:translate(0,10px) scale(.5)} 50%{opacity:.92} 100%{opacity:.1; transform:translate(16px,-25px)}}
+.intro {padding:32px 4% 32px 5%; position:relative}
+.handle {font-size:17px; font-weight:800; gap:11px; color:#f0fff7; border-radius:30px}
+.handle img {border-radius:50%; object-fit:cover; border:2px solid #7af3bc}
+.handle .icon {width:16px; height:16px; color:#adbfba; margin-left:-3px}
+h1 {font-size:clamp(43px,5.25vw,68px); font-weight:930; line-height:1.09; letter-spacing:-.045em; margin:18px 0 11px}
+h1 span {color:var(--mint); position:relative}
+.rays {width:.58em; position:absolute; top:.02em; left:99%}
+.intro p {font-size:clamp(17px,1.52vw,20px); line-height:1.45; color:#e4efea; font-weight:600; text-shadow:0 1px 5px #0b1c16}
+.intro .actions {margin-top:27px}
+.intro .btn {height:49px; padding:0 22px; font-size:16px; font-weight:900; border-radius:14px}
+.intro .icon.game,.intro .send {width:22px; height:22px}
+.hero .square {position:absolute; bottom:19px; right:19px; width:37px; height:37px; border-radius:11px; border-color:#fff3}
+.hero .square .icon {width:18px}
+
+/* Профили */
+main>section+section {margin-top:40px}
+.heading,.extras h2 {margin-bottom:20px}
+h2 {gap:11px; font-size:30px; letter-spacing:-.85px; line-height:1.2; font-weight:900}
+h2 .icon {color:var(--accent); width:29px; height:29px; stroke-width:2.2}
+.filters {gap:8px}
+.filters button {display:flex; align-items:center; justify-content:center; height:37px; font-size:14px; padding:0 17px; background:var(--pill); border-radius:30px; border:1px solid var(--border); color:var(--muted); font-weight:800; white-space:nowrap}
+.filters button:hover {color:var(--ink); background:var(--hover)}
+.filters button[aria-pressed=true] {color:var(--accent); background:var(--tint); border-color:color-mix(in srgb,var(--accent) 32%, transparent)}
+.grid {display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+.card {
+  position:relative; isolation:isolate; padding:21px 22px 18px; border-radius:21px;
+  background:radial-gradient(ellipse at 2% 5%,color-mix(in srgb,var(--brand) var(--glow),transparent),transparent 80%),var(--surface);
+  border:1px solid color-mix(in srgb,var(--brand) 7%,var(--border));
+  transition:transform .23s,border-color .23s, box-shadow .23s;
+}
+.card .logo {display:grid; place-items:center; width:46px; height:46px; border-radius:14px; background:color-mix(in srgb,var(--brand) var(--logo-bg),transparent); color:var(--brand)}
+.logo svg {width:26px; height:26px}
+.youtube .logo {color:#ff434d}
+.youtube svg {width:29px; height:29px}
+.tiktok .logo {color:#fff; background:#293638}
+.tiktok .logo svg {width:24px; filter:drop-shadow(-1.6px -1px 0 #25f4ee) drop-shadow(1.6px 1px 0 #fe2c55)}
+.roblox .logo {color:#f5f7fb}
+.telegram .logo {color:#42baff}
+[data-theme=light] .roblox .logo {color:#2c3539}
+[data-theme=light] .telegram .logo,[data-theme=light] .steam .logo {color:#087aba}
+[data-theme=light] .twitch .logo {color:#8341e7}
+[data-theme=light] .discord .logo {color:#5560ea}
+[data-theme=light] .vk .logo {color:#1477ff}
+.card .visit {position:absolute; inset:0; border-radius:inherit; color:var(--subtle)}
+.card .visit:active {transform:none}
+.visit .icon {position:absolute; right:20px; top:21px; width:20px; height:20px; transition:transform .2s}
+.visit .copy {width:18px}
+.card h3 {font-size:21px; font-weight:900; letter-spacing:-.45px; line-height:1.24; margin:15px 0 3px}
+.meta {color:var(--muted); font-size:14px; line-height:22px; font-weight:650}
+.meta button {position:relative; color:var(--subtle); width:33px; height:32px; border-radius:7px; display:grid; place-items:center; margin:-5px 0}
+.meta .copy {width:15px; height:15px}
+@media (hover:hover) {
+  .card:hover,.feature:hover {transform:translateY(-3px); border-color:color-mix(in srgb,var(--brand,var(--accent)) 48%,var(--border)); box-shadow:0 12px 26px #0001}
+  .card:hover .visit {color:var(--ink)}
+  .visit:hover .arrow {transform:translate(2px,-2px)}
+}
+.duo {display:grid; grid-template-columns:1fr 1fr; gap:16px}
+.feature {display:flex; text-align:left; justify-content:space-between; align-items:center; padding:20px 6%; position:relative; overflow:hidden; border-radius:21px; color:white; background:radial-gradient(circle at 79% 100%,#407961,transparent 58%),linear-gradient(120deg,#102a24,#143b2e); border:1px solid #306049}
+.feature.selfie {--brand:#cbbaff; background:radial-gradient(circle at 79% 100%,#584d7d,transparent 58%),linear-gradient(120deg,#201e3d,#323458); border-color:#474066}
+.feature strong {display:block; font-size:23px; font-weight:950; letter-spacing:-.4px}
+.feature small {display:block; margin-top:3px; font-size:15px; opacity:.82}
+.feature b {display:flex; gap:6px; align-items:center; font-weight:900; color:var(--brand,var(--mint)); margin-top:20px}
+.feature img {width:30%; height:130px; transform:rotate(9deg); transition:transform .35s; filter:drop-shadow(0 6px 0 #0002)}
+.feature:hover img {transform:rotate(-5deg) scale(1.07)}
+.outside {font-size:14px; gap:7px; color:var(--muted); font-weight:800}
+.outside .arrow {width:16px}
+.comment-panel {padding:24px; background:var(--surface); border-radius:20px; border:1px solid var(--border)}
+.comment-info {display:flex; justify-content:space-between; align-items:center; color:var(--muted); gap:15px; flex-wrap:wrap}
+.comment-info .btn {color:var(--accent); background:var(--tint); border:0}
+.comment-info .btn:hover {color:var(--ink)}
+#giscus iframe {border:none; width:100%; display:block}
+footer {padding:24px 0 30px; margin-top:40px; border-top:1px solid var(--border); color:var(--muted); font-size:15px}
+footer div,#views {gap:6px}
+footer .paw {width:25px; height:25px; margin-right:4px}
+footer .tools {gap:22px}
+#views {font-size:14px}
+
+/* Диалоги */
+body:has(dialog[open]) {overflow:hidden}
+dialog {width:min(94vw,640px); max-width:none; max-height:94dvh; padding:26px; border:1px solid var(--border); border-radius:24px; color:var(--ink); background:var(--surface); box-shadow:0 30px 100px #0005; overscroll-behavior:contain}
+dialog::backdrop {background:#000d0cbb; backdrop-filter:blur(8px)}
+dialog h2 {font-size:25px; gap:9px}
+dialog h2 .icon {width:26px; height:26px}
+dialog button.close {width:38px; height:38px}
+dialog .actions {justify-content:center}
+dialog p {color:var(--muted)}
+dialog[open] {animation:open .24s ease}
+@keyframes open {from{opacity:0; transform:translateY(12px)}}
+#share {width:min(420px,94vw); text-align:center}
+#qr svg {margin:20px auto 16px; border-radius:18px; width:min(194px,60%); height:auto}
+#share-info {font-size:15px}
+.share-row {gap:9px; margin-top:18px}
+#address {flex:1; min-width:0; height:44px; background:var(--bg); border:1px solid var(--border); border-radius:12px; padding:0 12px}
+#native {width:100%; margin-top:12px}
+#art {background:transparent; padding:0; border:none; width:min(96vw,2172px); border-radius:12px}
+#art img {width:100%; max-height:calc(94dvh - 60px); object-fit:contain}
+#art .actions {justify-content:flex-end; padding-top:12px}
+.game-tools {margin-block:18px}
+#pause {height:37px; font-size:14px; padding-inline:12px}
+.stats {font-weight:750; margin-bottom:12px}
+.stats b {font-weight:1000; color:var(--accent)}
+#limit {letter-spacing:2px; font-weight:950; color:var(--accent)}
+#limit.hearts {color:#ff7587; font-size:21px; line-height:1}
+.field,.viewer {isolation:isolate; overflow:hidden; border-radius:16px; position:relative; color:white; background:#05241f; height:clamp(270px,46dvh,390px)}
+.field {touch-action:none; user-select:none; background:radial-gradient(circle,#285947,#0d3229); box-shadow:inset 0 0 0 1px #fff2}
+.field::before {content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(#94ffcd29 1px,transparent 1.7px) 0 0/24px 24px}
+.field.miss {box-shadow:inset 0 0 36px #ff6658a0}
+.cover {position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; text-align:center; gap:12px; background:#0416145e}
+.cover strong {font-size:24px; font-weight:900}
+.cover strong:empty {display:none}
+.cover p {max-width:365px; color:#d5eae1; font-weight:700; font-size:16px}
+.cover img {height:clamp(52px,12vh,104px); width:auto}
+#target {position:absolute; width:clamp(58px,10vw,76px); aspect-ratio:1; border-radius:50%; -webkit-user-select:none; user-select:none}
+#target img {pointer-events:none; width:100%; filter:drop-shadow(0 5px 3px #0004)}
+#target.gold img {filter:sepia(1) saturate(4) drop-shadow(0 0 9px #ffd66d)}
+.points {position:absolute; font-size:23px; font-weight:950; color:#fff3aa; pointer-events:none; animation:points .65s ease-out forwards}
+@keyframes points {to {transform:translateY(-42px); opacity:0}}
+.hint {margin-top:14px; font-size:14px}
+.viewer {margin-top:20px; background:radial-gradient(circle,#383d59,#1b1b38)}
+video,#photo {width:100%; height:100%; object-fit:contain; background:#061512}
+video {transform:scaleX(-1)}
+#mirror .actions,#effects {margin-top:18px}
+#effects {justify-content:center}
+.toast {position:fixed; z-index:3; left:50%; bottom:22px; transform:translate(-50%,15px); max-width:90%; width:max-content; text-align:center; background:#dffff1; border-radius:14px; border:1px solid #fff8; color:#0d3829; box-shadow:0 10px 24px #0002; font-size:15px; font-weight:800; pointer-events:none; opacity:0; padding:12px 18px; transition:transform .2s,opacity .2s}
+.toast.show {opacity:1; transform:translate(-50%,0)}
+dialog .toast {bottom:10px; position:absolute}
+
+@media(max-width:980px) {
+  .wrap {width:93%}
+  .bar {height:72px; gap:16px}
+  nav {gap:20px; font-size:14px}
+  .tools .btn span {display:none}
+  .tools .btn {padding:0; width:44px}
+  .hero {min-height:320px; margin-top:22px}
+  .hero::before {background:linear-gradient(90deg,#001411df,#00141199 38%,transparent 65%)}
+  .intro {padding:24px 4%}
+  .intro .btn {font-size:15px; padding:0 16px; height:45px}
+  .intro .actions {margin-top:22px}
+  .grid {gap:12px}
+  .card {padding:17px 15px 15px}
+  .meta {font-size:13px}
+  .visit .icon {top:18px; right:14px}
+  .feature {padding:15px 5%}
+  .feature strong {font-size:20px}
+  .feature small {font-size:14px}
+  .feature img {width:28%; height:119px}
+}
+@media(max-width:800px) {
+  #menu {display:flex}
+  #menu .close,#menu[aria-expanded=true] .menu {display:none}
+  #menu[aria-expanded=true] .close {display:block}
+  nav {display:none; position:absolute; top:calc(100% - 2px); right:3.5%; height:auto; border:1px solid var(--border); background:var(--surface); padding:10px; border-radius:17px; width:min(270px,93%); box-shadow:0 18px 50px #0005}
+  nav.visible {display:block; animation:open .15s ease}
+  nav>* {height:48px; width:100%; font-size:16px; padding:0 18px; border-radius:10px}
+  nav>*:hover {background:var(--tint)}
+  nav .home::after {display:none}
+  .hero {min-height:302px}
+  .scene {object-position:70% top}
+  .intro p {font-size:16px}
+  .intro .btn {font-size:14px; padding:0 13px}
+  h1 {font-size:5.25vw}
+  h2 {font-size:25px; gap:8px}
+  h2 .icon {width:25px; height:25px}
+  .filters {gap:6px}
+  .filters button {font-size:13px; padding:0 13px}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card {padding:17px 19px}
+  .feature img {height:104px}
+  .feature small {font-size:13px}
+  .feature strong {font-size:19px}
+  .feature b {margin-top:14px}
+}
+@media(max-width:670px) {
+  .wrap {width:calc(100% - 32px)}
+  .bar {height:67px; gap:8px}
+  .brand {font-size:23px; gap:7px; letter-spacing:-.7px}
+  .brand .paw {width:29px; height:29px}
+  .tools {gap:8px}
+  .tools .square,.tools .btn {width:38px; height:38px; border-radius:12px}
+  .hero {--photo:clamp(206px,58vw,302px); margin-top:16px; border-radius:22px; aspect-ratio:auto; align-items:flex-end; padding-top:calc(var(--photo) - 16px)}
+  .scene {height:var(--photo); object-position:91% top}
+  .hero::before {height:calc(var(--photo) + 1px); background:linear-gradient(0deg,#031b18 1%,#031b1866 18%,transparent 40%),linear-gradient(90deg,#00151255,transparent 58%)}
+  .hero .square {right:12px; bottom:auto; top:12px; width:32px; height:32px}
+  .hero .square .icon {width:16px}
+  .intro {position:static; width:100%; padding:0 6% 23px}
+  .handle {position:absolute; left:12px; top:12px; background:#061916bb; padding:3px 11px 3px 3px; backdrop-filter:blur(8px); font-size:14px; gap:7px}
+  .handle img {width:33px; height:33px}
+  .handle .icon {width:13px; height:13px; margin-left:0}
+  h1 {font-size:clamp(28px,9vw,46px); margin:0 0 9px}
+  .intro p {font-size:clamp(13px,3.8vw,17px)}
+  .intro .actions {gap:9px; margin-top:19px}
+  .intro .btn {font-size:clamp(13px,3.6vw,16px); padding:0 7px; gap:7px; flex:auto; height:44px; border-radius:12px}
+  .intro .icon.game,.intro .send {width:19px; height:19px}
+  main>section+section {margin-top:29px}
+  .heading {align-items:flex-start; flex-direction:column; gap:15px}
+  .heading,.extras h2 {margin-bottom:15px}
+  .filters {max-width:100%}
+  .filters button {font-size:clamp(12px,3.2vw,14px); height:35px; padding:0 clamp(8px,2.7vw,15px)}
+  .links .filters {width:100%}
+  .links .filters button {flex:auto}
+  .card {padding:15px; border-radius:17px}
+  .card .logo {width:40px; height:40px; border-radius:12px}
+  .logo svg {width:23px; height:23px}
+  .card h3 {font-size:19px; margin-top:12px}
+  .visit .icon {width:18px; height:18px; top:15px}
+  .meta {font-size:clamp(12px,3.3vw,14px)}
+  .meta button {width:31px; margin-right:-9px}
+  .duo {grid-template-columns:1fr; gap:12px}
+  .feature {padding:16px 6%}
+  .feature strong {font-size:21px}
+  .feature small {font-size:14px}
+  #comments .heading {gap:10px}
+  .comment-panel {padding:17px}
+  .comment-info {font-size:15px}
+  .comment-info .btn {width:100%}
+  footer {font-size:13px; margin-top:28px}
+  footer .tools {gap:10px}
+  #views {font-size:12px}
+  dialog {padding:16px; border-radius:19px}
+  dialog h2 {font-size:21px}
+  dialog h2 .icon {width:22px; height:22px}
+  dialog .btn {font-size:14px; padding:0 12px}
+  .game-tools {margin-block:14px}
+  .stats {font-size:14px}
+  .hint {font-size:13px}
+  #effects button {padding:0 9px}
+}
+@media(max-width:370px) {
+  .wrap {width:calc(100% - 24px)}
+  .brand {font-size:21px}
+  .tools {gap:5px}
+  .tools .btn,.tools .square {width:35px; height:35px}
+  .intro {padding-inline:5%}
+  .intro .btn {font-size:12px; gap:5px}
+  .grid {gap:9px}
+  .card {padding:12px 10px}
+  .meta {font-size:11.5px}
+  .filters {gap:4px}
+  .filters button,#effects button {padding-inline:6px; font-size:11.5px}
+  .feature strong {font-size:18px}
+  .feature small {font-size:12px}
+  dialog h2 {font-size:19px}
+  dialog h2 .icon {display:none}
+  .cover p {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {animation:none!important; transition:none!important; scroll-behavior:auto!important}
+  .lights {display:none}
+}
